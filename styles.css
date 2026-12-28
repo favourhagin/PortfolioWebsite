@@ -10,7 +10,7 @@
   --surface-strong: #85857c;
   --ink: #20211d;
   --muted: #57584f;
-  --line: color-mix(in srgb, var(--ink) 44%, transparent);
+  --line: color-mix(in srgb, var(--ink) 58%, transparent);
   --accent: #c5f467;
   --deep: #34372b;
   --gutter: clamp(1.25rem, 4vw, 3rem);
@@ -37,7 +37,7 @@
   --surface-strong: #34362e;
   --ink: #f3f2ea;
   --muted: #c2c1b7;
-  --line: color-mix(in srgb, var(--ink) 38%, transparent);
+  --line: color-mix(in srgb, var(--ink) 50%, transparent);
   --deep: #d1d5b8;
 }
 
@@ -337,7 +337,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .about-step-header h3 { margin: 0; font: 600 clamp(1.125rem, 1.03rem + .38vw, 1.375rem)/var(--line-height-heading) var(--heading); }
 .about-solving-copy p { margin: 0; color: var(--muted); font-size: 16px; line-height: var(--line-height-body); }
 .about-experience { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: clamp(2rem, 8vw, 6rem) 0; background: var(--page); }
-.about-blueprint-overlay { position: absolute; inset: 0; opacity: .15; pointer-events: none; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 80px 80px; }
+.about-blueprint-overlay { position: absolute; inset: 0; opacity: .28; pointer-events: none; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 80px 80px; }
 .about-experience-container { position: relative; z-index: 1; width: min(100%, var(--content-width)); margin: auto; padding-inline: var(--gutter); }
 .about-experience-header { max-width: 36rem; min-height: 15.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; margin: 0 auto calc(clamp(2rem, 8vw, 6rem) + 1px); text-align: center; }
 .about-experience-eyebrow { align-self: flex-start; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--page); }
