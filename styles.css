@@ -41,6 +41,9 @@
   --deep: #d1d5b8;
 }
 
+body.home-page { --line: color-mix(in srgb, var(--ink) 28%, transparent); }
+:root[data-theme="dark"] body.home-page { --line: color-mix(in srgb, var(--ink) 32%, transparent); }
+
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font-size: 16px; line-height: var(--line-height-body); }
 img { display: block; width: 100%; }
@@ -98,9 +101,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .ui-arrow-icon { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
 .text-link, .underlined-link { gap: .35rem; }
 .text-link:hover .ui-arrow-icon, .underlined-link:hover .ui-arrow-icon, .social-links a:hover .ui-arrow-icon { transform: translate(3px, -3px); }
-.portrait-card { position: relative; justify-self: end; width: clamp(15.9375rem, 27.7vw, 21rem); aspect-ratio: 4 / 5; margin: 0; overflow: hidden; background: var(--surface); }
+.portrait-card { position: relative; justify-self: end; width: clamp(17.5rem, 27.7vw, 21rem); aspect-ratio: 4 / 5; margin: 0; overflow: hidden; background: var(--surface); }
 .portrait-card::after { position: absolute; inset: 40% 0 0; content: ""; background: linear-gradient(transparent, rgb(0 0 0 / 78%)); }
-.portrait-card img { height: 100%; object-fit: cover; object-position: center 28%; }
+.portrait-card img { height: 100%; object-fit: cover; object-position: center 48%; }
 .portrait-card figcaption { position: absolute; z-index: 1; right: 1.2rem; bottom: 1.1rem; left: 1.2rem; display: grid; gap: .15rem; color: #fff; }
 .portrait-card figcaption strong { font-family: var(--heading); font-size: 1.2rem; }
 .portrait-card figcaption span { font-size: .9rem; opacity: .8; }
@@ -253,7 +256,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .hero-meta { align-items: flex-start; flex-direction: column; padding-bottom: 1.1rem; font-size: .75rem; }
   .hero-content { padding-top: 2rem; }
   .hero-title { font-size: var(--font-size-h1); }
-  .portrait-card { justify-self: start; }
+  .portrait-card { width: min(100%, 22rem); justify-self: start; }
   .featured-grid { grid-template-columns: 1fr; }
   .featured-info { align-items: flex-start; flex-direction: column; }
   .section-kicker { font-size: .74rem; }
