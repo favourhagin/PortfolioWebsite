@@ -347,6 +347,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .about-experience-header > p { margin: 0; color: var(--muted); font-size: 16px; line-height: var(--line-height-body); }
 .about-blueprint-panel { position: relative; border-radius: 1.75rem; background: var(--page); }
 .about-blueprint-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.about-blueprint-category { grid-column: 1 / -1; display: flex; align-items: center; gap: .75rem; padding: 1.25rem 3rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--page) 94%, #c5f467); }
+.about-blueprint-category:first-child { border-top: 0; }
+.about-blueprint-category span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.about-blueprint-category h3 { margin: 0; font: 700 clamp(1rem, .95rem + .25vw, 1.125rem)/1.2 var(--heading); }
 .about-blueprint-cell { min-height: 15.375rem; position: relative; display: flex; flex-direction: column; gap: 1.5rem; padding: 3rem; }
 .about-blueprint-cell:nth-child(n+3) { min-height: 15.3125rem; }
 .about-cell-header { display: flex; align-items: center; gap: 1rem; }
@@ -356,6 +360,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .about-cell-body { display: flex; flex-direction: column; gap: .5rem; }
 .about-cell-period { color: var(--muted); font-size: 13px; font-weight: 500; text-transform: uppercase; }
 .about-cell-body p { max-width: 48ch; margin: 0; color: var(--muted); font-size: 15px; line-height: var(--line-height-body); }
+.about-cell-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+.about-cell-tags span { padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12px; }
 .about-blueprint-marker { width: 12px; height: 12px; position: absolute; z-index: 2; border: 1px solid var(--ink); background: #4b5e00; }
 .marker-tl { top: -6px; left: -6px; }
 .marker-tr { top: -6px; right: -6px; }
@@ -396,9 +402,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .about-process-header { margin-bottom: 2rem; }
   .about-process-stage { padding-block: clamp(2rem, 5.33vw, 4rem); }
   .about-solving-card { min-height: 0; }
-  .about-integration-matrix { grid-template-columns: 1fr; }
-  .about-matrix-tile { aspect-ratio: 3 / 1; }
+  .about-integration-matrix { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .about-matrix-tile { aspect-ratio: 1; border-radius: 1rem; }
   .about-experience { padding-block: clamp(2rem, 8vw, 6rem); }
+  .about-blueprint-category { padding-inline: 2rem; }
   .about-blueprint-cell { padding: 2rem; }
   .about-footer { min-height: 0; padding-block: clamp(2rem, 5.33vw, 4rem) 1.5rem; }
   .about-footer-inner { padding-inline: 2rem; }
