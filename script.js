@@ -57,7 +57,9 @@
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key !== "Escape" || menuToggle.getAttribute("aria-expanded") !== "true") return;
+    closeMenu();
+    menuToggle.focus();
   });
 
   if (track && sliderWindow && slideCount) {

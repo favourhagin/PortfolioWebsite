@@ -376,8 +376,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .about-footer-legal-inner { width: min(100%, var(--content-width)); height: 5.25rem; margin: 0 auto; padding-inline: clamp(2rem, 5.33vw, 4rem); }
 .about-footer-legal { height: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; padding-top: 2rem; }
 .about-footer-legal > div a:hover, .about-footer-top:hover { color: #c5f467; }
-.teleporthq-badge { position: fixed; z-index: 22; right: 3.125rem; bottom: 1.875rem; display: flex; align-items: center; gap: .375rem; padding: .5rem .75rem; border: 1px solid rgb(255 255 255 / 36%); border-radius: .5rem; color: #fff; background: rgb(41 41 41 / 41%); font-size: 13px; line-height: 24px; text-decoration: none; }
-.teleporthq-badge svg { width: 24px; height: 24px; flex: 0 0 auto; }
 
 @media (max-width: 1024px) {
   .footer-main { grid-template-columns: 1fr 1fr; gap: 4rem; }
@@ -414,10 +412,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .about-step-header { align-items: flex-start; }
   .about-cell-header { align-items: flex-start; }
 }
-@media (max-width: 760px) {
-  .teleporthq-badge { right: 1rem; bottom: 1rem; }
-}
-
 .home-scroll-scene { padding-top: clamp(3rem, 4.7vw, 4rem); padding-bottom: calc(clamp(2rem, 8vw, 6rem) + 1px); }
 .home-scroll-node { position: relative; min-height: 300vh; }
 .home-scroll-stage { position: sticky; top: 0; min-height: 100vh; display: grid; place-items: center; overflow: hidden; isolation: isolate; perspective: 900px; }
@@ -448,6 +442,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .home-scroll-content .hero { padding-top: 2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
   .home-scroll-node { min-height: 0; }
   .home-scroll-stage { position: relative; min-height: 0; display: block; overflow: visible; perspective: none; }
   .hero-blurb.is-scroll-story .hero-intro, .hero-blurb.is-scroll-story .hero-description { opacity: 1; transform: none; }
