@@ -14,6 +14,7 @@
   --accent: #c5f467;
   --deep: #34372b;
   --gutter: clamp(1.25rem, 4vw, 3rem);
+  --header-height: 8.25rem;
   --content-width: 84rem;
   --heading: "Bricolage Grotesque", "Bricolage Grotesque Fallback", sans-serif;
   --body: "Inter", "Inter Fallback", sans-serif;
@@ -27,6 +28,7 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
   letter-spacing: var(--letter-spacing-body);
 }
 
@@ -86,6 +88,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .availability i, .panel-label i, .footer-availability i { display: inline-block; flex: 0 0 auto; width: .56rem; height: .56rem; border-radius: 50%; background: #76881b; box-shadow: 0 0 0 .22rem rgb(118 136 27 / 15%); }
 .location b { padding-inline: .35rem; }
 .hero-content { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: 4rem; padding-top: 3.9375rem; }
+.hero-copy, .hero-content > *, .featured-grid > *, .project-card, .skill-group, .timeline-item > *, .contact > *, .about-process-grid > *, .about-blueprint-grid > * { min-width: 0; }
 .hero-copy { display: flex; max-width: 65rem; flex-direction: column; gap: 2rem; }
 .hero-title { margin: 0; font: 600 var(--font-size-h1)/var(--line-height-heading) var(--heading); letter-spacing: var(--letter-spacing-heading); }
 .hero-blurb { display: grid; gap: 0; }
@@ -124,7 +127,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .featured-title-row .ui-arrow-icon { width: 20px; height: 20px; color: var(--muted); }
 .featured-info h2 { margin: 0; font: 600 var(--font-size-h4)/var(--line-height-body) var(--heading); letter-spacing: var(--letter-spacing-heading); }
 .featured-info p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
-.tag-list, .skill-tags, .project-categories { display: flex; flex-wrap: wrap; gap: .45rem; }
+.tag-list, .skill-tags, .project-categories { min-width: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
 .tag-list span, .skill-tags span, .project-categories span { padding: 4px 10.4px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .featured-info .tag-list { gap: .5rem; padding-top: .75rem; }
 .featured-info .tag-list span { padding: 3.2px 8.8px; border-radius: 8px; color: var(--ink); background: var(--page); }
@@ -234,14 +237,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .back-to-top:hover svg, .about-footer-top:hover svg { transform: translate(3px, -3px); }
 
 @media (max-width: 1024px) {
+  :root { --header-height: 7.25rem; }
   .nav-shell { min-height: 7.25rem; }
   .hero { padding-top: 3rem; }
   .hero-content { grid-template-columns: 1fr; gap: 2.3rem; padding-top: 3.0625rem; }
   .portrait-card { justify-self: start; }
-  .featured-grid { grid-template-columns: 1fr; }
-  .skill-groups { grid-template-columns: 1fr; gap: 2rem; }
+  .featured-grid, .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
 }
 @media (max-width: 760px) {
+  :root {
+    --header-height: 4.5rem;
+    --font-size-h1: clamp(2.5rem, 11vw, 4rem);
+    --font-size-h2: clamp(1.9rem, 8vw, 3rem);
+    --font-size-h3: clamp(1.5rem, 6.5vw, 2.25rem);
+    --font-size-h4: clamp(1.25rem, 5vw, 1.75rem);
+  }
   .nav-shell { min-height: 4.5rem; gap: .5rem; }
   .brand { font-size: 1.1rem; }
   .brand-mark { width: 2.2rem; height: 2.2rem; }
@@ -255,9 +265,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .hero { padding-top: 2rem; }
   .hero-meta { align-items: flex-start; flex-direction: column; padding-bottom: 1.1rem; font-size: .75rem; }
   .hero-content { padding-top: 2rem; }
-  .hero-title { font-size: var(--font-size-h1); }
+  .hero-title { font-size: var(--font-size-h1); text-wrap: balance; }
   .portrait-card { width: min(100%, 22rem); justify-self: start; }
-  .featured-grid { grid-template-columns: 1fr; }
+  .featured-grid, .skill-groups { grid-template-columns: 1fr; }
   .featured-info { align-items: flex-start; flex-direction: column; }
   .section-kicker { font-size: .74rem; }
   .projects-panel { padding: 1.4rem; border-radius: 1.6rem; }
@@ -267,7 +277,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .project-track { --project-gap: .85rem; }
   .project-card { flex-basis: 100%; padding: 1rem; border-radius: 1.4rem; }
   .project-card > img { aspect-ratio: 1.6 / 1; border-radius: 1rem; }
-  .archive-number { top: -1rem; font-size: 2.6rem; }
+  .archive-number { top: -.75rem; font-size: clamp(1.75rem, 9vw, 2.6rem); }
   .timeline-item { grid-template-columns: 1fr; gap: .4rem; }
   .contact { grid-template-columns: 1fr; }
   .contact-copy h2 { font-size: var(--font-size-h2); }
@@ -290,6 +300,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .panel-label { font-size: .68rem; }
   .slide-count { display: none; }
   .footer-inner, .footer-bottom { padding-inline: 1rem; }
+  .footer-watermark, .about-footer-wordmark { font-size: clamp(2.2rem, 13vw, 3.4rem); }
+  .about-process-grid { gap: 1rem; }
+  .about-process-cta { padding-inline: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -336,8 +349,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .about-matrix-tile { aspect-ratio: 1; display: grid; place-items: center; border-radius: 1.75rem; color: #4b5e00; background: var(--page); box-shadow: 0 2px 8px rgb(32 33 29 / 10%); }
 .about-solving-copy { flex: 1; display: flex; flex-direction: column; gap: .75rem; padding: 2rem; }
 .about-step-header { display: flex; align-items: center; gap: .75rem; }
-.about-step-number { padding: 2px 8px; border-radius: 4px; color: #fff; background: #4b5e00; font-size: 13px; font-weight: 500; }
-.about-step-header h3 { margin: 0; font: 600 clamp(1.125rem, 1.03rem + .38vw, 1.375rem)/var(--line-height-heading) var(--heading); }
+.about-step-number { flex: 0 0 auto; padding: 2px 8px; border-radius: 4px; color: #fff; background: #4b5e00; font-size: 13px; font-weight: 500; }
+.about-step-header h3 { min-width: 0; margin: 0; overflow-wrap: anywhere; font: 600 clamp(1.125rem, 1.03rem + .38vw, 1.375rem)/var(--line-height-heading) var(--heading); }
 .about-solving-copy p { margin: 0; color: var(--muted); font-size: 16px; line-height: var(--line-height-body); }
 .about-experience { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: clamp(2rem, 8vw, 6rem) 0; background: var(--page); }
 .about-blueprint-overlay { position: absolute; inset: 0; opacity: .28; pointer-events: none; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 80px 80px; }
@@ -356,18 +369,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .about-cell-header { display: flex; align-items: center; gap: 1rem; }
 .about-cell-icon { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; border-radius: 8px; color: var(--ink); background: color-mix(in srgb, #c5f467 15%, transparent); }
 .about-cell-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.about-cell-header h3 { margin: 0; font: 600 clamp(1.125rem, 1.03rem + .38vw, 1.375rem)/var(--line-height-body) var(--heading); }
+.about-cell-header h3 { min-width: 0; margin: 0; overflow-wrap: anywhere; font: 600 clamp(1.125rem, 1.03rem + .38vw, 1.375rem)/var(--line-height-body) var(--heading); }
 .about-cell-body { display: flex; flex-direction: column; gap: .5rem; }
-.about-cell-period { color: var(--muted); font-size: 13px; font-weight: 500; text-transform: uppercase; }
+.about-cell-period { max-width: 100%; color: var(--muted); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; text-transform: uppercase; }
 .about-cell-body p { max-width: 48ch; margin: 0; color: var(--muted); font-size: 15px; line-height: var(--line-height-body); }
-.about-cell-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+.about-cell-tags { min-width: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .about-cell-tags span { padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12px; }
 .about-blueprint-marker { width: 12px; height: 12px; position: absolute; z-index: 2; border: 1px solid var(--ink); background: #4b5e00; }
 .marker-tl { top: -6px; left: -6px; }
 .marker-tr { top: -6px; right: -6px; }
 .marker-bl { bottom: -6px; left: -6px; }
 .marker-br { right: -6px; bottom: -6px; }
-.marker-center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.marker-center { display: none; }
 .about-footer { min-height: 45.3125rem; display: flex; flex-direction: column; overflow: hidden; padding: 6rem 0 1.5rem; color: #fcfcfb; background: #20211d; }
 .about-footer-inner { width: min(100%, var(--content-width)); margin: 0 auto; padding-inline: clamp(2rem, 5.33vw, 4rem); }
 .about-footer-grid { min-height: 17.125rem; display: grid; align-items: start; grid-template-columns: 2fr 1fr 1fr; gap: 6rem; }
@@ -388,8 +401,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .footer-about { grid-column: 1 / -1; }
   .header-availability, .about-header-status { display: none; }
   .about-process-header { align-items: flex-start; flex-direction: column; }
-  .about-process-grid { grid-template-columns: 1fr; }
-  .about-blueprint-grid { grid-template-columns: 1fr; }
+  .about-process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-blueprint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-experience-header { min-height: 0; }
   .about-blueprint-cell { border-bottom: 1px solid var(--line); }
   .about-footer-grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
   .about-footer-brand { max-width: none; grid-column: span 2; }
@@ -401,10 +415,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .about-mission-statement { font-size: var(--font-size-h4); }
   .about-process-header { margin-bottom: 2rem; }
   .about-process-stage { padding-block: clamp(2rem, 5.33vw, 4rem); }
+  .about-process-grid { grid-template-columns: 1fr; }
   .about-solving-card { min-height: 0; }
   .about-integration-matrix { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
   .about-matrix-tile { aspect-ratio: 1; border-radius: 1rem; }
   .about-experience { padding-block: clamp(2rem, 8vw, 6rem); }
+  .about-experience-header { min-height: 0; margin-bottom: 2rem; }
+  .about-blueprint-grid { grid-template-columns: 1fr; }
   .about-blueprint-category { padding-inline: 2rem; }
   .about-blueprint-cell { padding: 2rem; }
   .about-footer { min-height: 0; padding-block: clamp(2rem, 5.33vw, 4rem) 1.5rem; }
